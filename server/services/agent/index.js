@@ -2,6 +2,7 @@ import express from 'express'
 import dotenv from 'dotenv'
 import connectDb from './config/db.js'
 import router from './routes/agent.route.js';
+import { errorHandler, notFoundHandler, sendSuccess } from '../../shared/http/error.js';
 
 dotenv.config()
 
@@ -13,8 +14,10 @@ app.use(express.json());
 app.use("/",router)
 
 app.get("/",(req, res)=>{
-    res.json({message:"hello form agent"})
+    sendSuccess(res, { service: "agent" })
 })
+app.use(notFoundHandler)
+app.use(errorHandler)
 
 app.listen(port,()=>{
     console.log('Agent server started at port :' , port)

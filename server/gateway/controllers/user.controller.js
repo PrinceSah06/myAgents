@@ -1,18 +1,5 @@
+import { asyncHandler, sendSuccess } from "../../shared/http/error.js";
 
-const   getCurrentUser = async (req , res)=>{
+const getCurrentUser = asyncHandler(async (req, res) => sendSuccess(res, req.user));
 
-
-    try {
-
-        return res.status(200).json(req.user)
-        
-    } catch (error) {
-        return res.status(500).json({
-            message:"get current user error",error
-        })
-        
-    }
-}
-
-
-export  default getCurrentUser
+export default getCurrentUser;

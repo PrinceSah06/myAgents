@@ -4,7 +4,7 @@ import { login, logOut } from '../controllers/auth.contoller.js';
 const router = Router()
 
 router.post("/login", login)
-router.get("/logout", logOut)
+router.post("/logout", logOut)
 
 
 

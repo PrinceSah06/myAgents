@@ -1,20 +1,5 @@
-import React from 'react'
-import api from '../utils/axios';
+import api, { unwrapResponse } from "../utils/axios";
 
- async function getMessages(id) {
-  
+const getMessages = async (id) => unwrapResponse(await api.get(`/api/chat/get-messages/${id}`));
 
-
-    try {
-        const {data} = await api.get(`/api/chat/get-messages/${id}`);
-
-
-        return data 
-    } catch (error) {
-        console.log('error while get message',error)
-        return []
-        
-    }
-}
-
-export default getMessages
+export default getMessages;

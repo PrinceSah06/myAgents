@@ -2,6 +2,7 @@ import express from 'express'
 import dotenv from 'dotenv'
 import connectDb from './config/db.js';
 import router from './routes/chat.routes.js';
+import { errorHandler, notFoundHandler, sendSuccess } from '../../shared/http/error.js';
 // import cors from 'cors'
 dotenv.config()
 
@@ -15,8 +16,10 @@ app.use(express.json())
 app.use('/',router)
 
 app.get("/",(req,res)=>{
-    res.json({message:"Hello from chat"})
+    sendSuccess(res, { service: "chat" })
 })
+app.use(notFoundHandler)
+app.use(errorHandler)
   
 
 app.listen(port,()=>{

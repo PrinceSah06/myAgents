@@ -25,6 +25,20 @@ const ConversationSlice = createSlice({
         state.selectedConversation =( action.payload)
     }
 
+, setConversationTitle:(state,action)=>{
+
+    const {title, conversationId} = action.payload;
+
+    state.conversations = state.conversations.map((cov) =>
+      cov._id === conversationId ? { ...cov, title } : cov
+    )
+
+    if(state.selectedConversation?._id ==conversationId){
+        state.selectedConversation = {...state.selectedConversation,title}
+    }
+
+}
+
 
 
 
@@ -33,5 +47,5 @@ const ConversationSlice = createSlice({
   },
 });
 
-export const {  setConversations,addConversation ,setSelectConversation} = ConversationSlice.actions;
+export const {  setConversations,addConversation ,setConversationTitle,setSelectConversation} = ConversationSlice.actions;
 export default ConversationSlice.reducer;

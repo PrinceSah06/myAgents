@@ -1,4 +1,3 @@
-import React from "react";
 import { useSelector } from "react-redux";
 import MessageBubble from "./MessageBubble";
 
@@ -7,7 +6,7 @@ const MessageList = () => {
   const { messages } = useSelector((state) => state.message);
   return (
     <div
-      className="flex-1 overflow-auto px-6 py-6 space-y-6 
+      className="flex-1 overflow-auto px-3 py-4 space-y-6 sm:px-6 sm:py-6
      [scrollbar-width:none] [&::-webkit-scrollbar-width]:hidden"
     >
       {!selectedConversation ? (

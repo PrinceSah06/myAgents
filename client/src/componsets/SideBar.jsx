@@ -7,7 +7,7 @@ import {
   LogOut,
   PanelRight,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getConversations } from "../features/getConversations";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -18,7 +18,7 @@ import {
 import {setUserData} from "../redux/userSlice"
 import { createConversation } from "../features/createConversation";
 import logOut from "../features/logOut";
-import { setUserId } from "firebase/analytics";
+import { getErrorMessage } from "../utils/axios";
 
 const SideBar = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -29,23 +29,28 @@ const SideBar = () => {
   const dispatch = useDispatch();
 
   const [imageError, setImageError] = useState(false);
+  const [requestError, setRequestError] = useState("");
 
   useEffect(() => {
     const getConv = async () => {
-      const data = await getConversations();
-
-      dispatch(setConversations(Array.isArray(data) ? data : []));
+      try {
+        const data = await getConversations();
+        dispatch(setConversations(Array.isArray(data) ? data : []));
+      } catch (error) {
+        setRequestError(getErrorMessage(error, "Conversations could not be loaded."));
+      }
     };
 
     getConv();
   }, [userData?.uid, dispatch]);
 
   const handleCreateConversation = async () => {
-    const data = await createConversation();
-
-    if (data && !Array.isArray(data)) {
+    try {
+      setRequestError("");
+      const data = await createConversation();
       dispatch(addConversation(data));
-      dispatch(setSelectConversation(data));
+    } catch (error) {
+      setRequestError(getErrorMessage(error, "A new conversation could not be created."));
     }
   };
 
@@ -180,6 +185,7 @@ onClick={()=>handleCreateConversation()}
             New Chat
           </button>
         </div>
+        {requestError && <p className="px-4 pt-2 text-xs text-rose-300" role="alert">{requestError}</p>}
 
         {/* // conversation div */}
 

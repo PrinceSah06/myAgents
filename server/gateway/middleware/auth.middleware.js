@@ -1,29 +1,25 @@
 import redis from "../../shared/redis/redis.js";
+import { AppError } from "../../shared/http/error.js";
 
 const   protect = async (req, res, next) => {
   try {
     const sessionId = req.cookies?.session;
 
     if (!sessionId) {
-      return res.status(400).json({
-        message: "session not found ",
-      });
+      return next(new AppError(401, "SESSION_REQUIRED", "Please sign in to continue"));
     }
 
     const session = await redis.get(`session-${sessionId}`);
 
     if (!session) {
-      return res.status(400).json({
-        message: "Session Expired",
-      });
+      return next(new AppError(401, "SESSION_EXPIRED", "Your session has expired. Please sign in again"));
     }
 
     req.user = JSON.parse(session);
 
     next();
   } catch (error) {
-    console.log("Middelware Error :", error);
-    return res.status(500).json({ message: "Unable to validate session" });
+    return next(error);
   }
 };
 

@@ -3,6 +3,7 @@ import dotenv from 'dotenv'
 import connectDb from './config/db.js';
 import AuthRouter from './routes/auth.route.js';
 import cookieParser from 'cookie-parser';
+import { errorHandler, notFoundHandler, sendSuccess } from '../../shared/http/error.js';
 
 // import
 
@@ -17,8 +18,10 @@ app.use(cookieParser())
 
 app.use("/",AuthRouter)
 app.get("/",(req,res)=>{
-res.json({message:"Hello form Auth Service"})
+sendSuccess(res, { service: "auth" })
 })
+app.use(notFoundHandler)
+app.use(errorHandler)
 
 app.listen(port,()=>{
     console.log('Auth service is running on port no.',port)

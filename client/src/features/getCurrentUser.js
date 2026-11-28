@@ -1,22 +1,5 @@
-import api from "../utils/axios";
+import api, { unwrapResponse } from "../utils/axios";
 
+const getCurrentUser = async () => unwrapResponse(await api.get("/api/me"));
 
-
-const getCurrentUser = async()=>{
-    try {
-        
-        const {data}= await api.get("/api/me")
-
-
-        return data
-
-        
-
-        console.log(data)
-    } catch (error) {
-        console.log("ERROR while GETING USER : ",error)
-        return null
-    }
-}
-
-export default getCurrentUser
+export default getCurrentUser;

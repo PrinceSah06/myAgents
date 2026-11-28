@@ -3,16 +3,8 @@ import Redis from 'ioredis'
 
 const redis = new Redis(process.env.REDIS_URL)
 
-try {
-    redis.on("connect",()=>{
-    console.log("Redis Connected ")
-})
-
-    
-} catch (error) {
-    console.log('error while connecting Redis  : ',error)
-    
-}
+redis.on("connect", () => console.log("Redis connected"));
+redis.on("error", (error) => console.error("Redis connection error:", error.message));
 
 
 export default  redis

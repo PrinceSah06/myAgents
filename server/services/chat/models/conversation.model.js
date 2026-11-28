@@ -2,9 +2,11 @@ import mongoose from "mongoose";
 
 const conversationSchema = new mongoose.Schema(
   {
-    title: { type: String, default: "New Chat" },
+    title: { type: String, default: "New Chat", trim: true, maxlength: 120 },
     userId: {
       type: String,
+      required: true,
+      index: true,
     },
   },
   { timestamps: true },

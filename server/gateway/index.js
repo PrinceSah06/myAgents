@@ -7,6 +7,7 @@ import  getCurrentUser  from "./controllers/user.controller.js"
 import protect from './middleware/auth.middleware.js'
 import { proxywithHeader } from './utils/proxyWithHeader.js';
 import morgan from 'morgan'
+import { errorHandler, notFoundHandler, sendSuccess } from '../shared/http/error.js'
 
 
 dotenv.config()
@@ -30,10 +31,12 @@ app.use("/api/agent",protect,proxywithHeader(process.env.AGENT_SERVICE))
 app.get("/api/me", protect, getCurrentUser)
 
 app.post("/",(req, res)=>{
-
-    return res.json('Checking gateway service ')
+    return sendSuccess(res, { service: "gateway" })
 
 })
+
+app.use(notFoundHandler)
+app.use(errorHandler)
 
 app.listen(port,()=>{
     console.log("Gateway stated at ",port)

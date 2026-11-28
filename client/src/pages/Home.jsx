@@ -3,7 +3,7 @@ import { signInWithPopup } from "firebase/auth";
 import { FcGoogle } from "react-icons/fc";
 import { useDispatch, useSelector } from "react-redux";
 import { auth, googleProvider } from "../utils/firebase";
-import api from "../utils/axios";
+import api, { getErrorMessage } from "../utils/axios";
 import { setUserData } from "../redux/userSlice";
 import SideBar from "../componsets/SideBar";
 import ChatArea from "../componsets/ChatArea";
@@ -37,7 +37,7 @@ const Home = () => {
       setLoginError(
         error?.code === "auth/popup-closed-by-user"
           ? "Sign-in was cancelled. Try again when you’re ready."
-          : "Google sign-in succeeded, but the app server could not be reached. Start the gateway and auth service; refresh to retry the app session.",
+          : getErrorMessage(error, "Google sign-in succeeded, but the app server could not be reached."),
       );
     } finally {
       setIsSigningIn(false);

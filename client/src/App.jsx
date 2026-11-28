@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import { auth } from "./utils/firebase";
 import { setUserData } from "./redux/userSlice";
 import api from "./utils/axios";
+import { getErrorMessage } from "./utils/axios";
 
 function App() {
   const dispatch = useDispatch();
@@ -19,7 +20,7 @@ function App() {
           const token = await user.getIdToken();
           await api.post("/api/auth/login", { token });
         } catch (error) {
-          console.error("Unable to establish the app session:", error);
+          console.error(getErrorMessage(error, "Unable to establish the app session"));
           dispatch(setUserData(null));
           setAuthReady(true);
           return;

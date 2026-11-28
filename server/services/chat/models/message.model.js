@@ -5,12 +5,15 @@ const messageSchema = new mongoose.Schema(
     conversationId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Conversation",
+      required: true,
+      index: true,
     },
     role: {
       type: String,
       enum: ["user", "assistant"],
+      required: true,
     },
-    content: String,
+    content: { type: String, required: true, trim: true, maxlength: 10000 },
   },
   { timestamps: true },
 );

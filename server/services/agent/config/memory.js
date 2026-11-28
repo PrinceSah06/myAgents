@@ -17,11 +17,17 @@ const getMemory = async (conversationId, userId) => {
 };
 
 export const addMessage = async (conversationId, role, content, userId) => {
+  if (!conversationId || !userId) {
+    throw new Error("conversationId and userId are required to update memory");
+  }
   const key = `messages-${conversationId}`;
 
   const messages = await getMemory(conversationId, userId);
 
-  messages.push({ role, content });
+  const lastMessage = messages.at(-1);
+  if (lastMessage?.role !== role || lastMessage?.content !== content) {
+    messages.push({ role, content });
+  }
 
   if (messages.length > 20) {
     messages.shift();

@@ -7,4 +7,9 @@ const api = axios.create({
        
 })
 
+export const getErrorMessage = (error, fallback = "Something went wrong. Please try again.") =>
+    error?.response?.data?.error?.message || error?.message || fallback
+
+export const unwrapResponse = (response) => response.data?.data
+
 export default api
