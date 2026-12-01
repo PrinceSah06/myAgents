@@ -1,6 +1,12 @@
 import { getModel } from "../config/llmModel.js";
 
  const  router = async (state) => {
+     if (state.documentText?.trim()) {
+        return {
+            agent: "pdf"
+        };
+    }
+    
   const llm = getModel("router");
 
   const prompt = ` You are an agent router

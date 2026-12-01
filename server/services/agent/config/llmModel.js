@@ -21,6 +21,7 @@ export const getModel= (agent)=>{
 
     switch (agent) {
       case "coding":
+      case"pdf":
         return gemini;
 
       default:

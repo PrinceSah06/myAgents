@@ -26,6 +26,10 @@ app.use(morgan('dev'))
  
 app.use("/api/auth",proxy(process.env.AUTH_SERVICE))
 app.use("/api/chat",protect,proxywithHeader(process.env.CHAT_SERVICE))
+
+app.use('api/agent/upload',protect,proxywithHeader(process.env.AGENT_SERVICE,{parsReqBody:false,proxyReqPathResolver:()=>"/upload"}))
+
+
 app.use("/api/agent",protect,proxywithHeader(process.env.AGENT_SERVICE))
 
 app.get("/api/me", protect, getCurrentUser)
