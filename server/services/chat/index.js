@@ -22,7 +22,7 @@ app.use(notFoundHandler)
 app.use(errorHandler)
   
 
-app.listen(port,()=>{
+app.listen(port, process.env.INTERNAL_HOST || '127.0.0.1', ()=>{
     console.log("Chat server  stated at ",port)
     connectDb()
 })
